@@ -1241,7 +1241,9 @@
   <div class="panel" id="tab-matlist" style="display:none;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap;">
       <div class="form-title" style="margin:0;">再生材・雑品購入 一覧<span class="data-range" id="mat-range"></span></div>
-      <div style="display:flex;gap:10px;align-items:center;">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn" id="mat-sort-date-btn" onclick="setMatListSortMode('date')">日付順に並びかえ</button>
+        <button type="button" class="btn btn-primary" id="mat-sort-date-desc-btn" onclick="setMatListSortMode('date-desc')">日付逆順に並びかえ</button>
         <button type="button" class="btn" id="fit-btn-mat" onclick="toggleFitCols('mat')">列の幅を自動調整</button>
         <button type="button" class="btn" onclick="exportMatListToExcel()">Excelで書き出し</button>
         <div class="list-summary" id="mat-summary"></div>
@@ -1658,7 +1660,7 @@
             <li>②産業廃棄物のサイドバーの「🔑 管理者メニュー」（パスワードは管理者が別に保管）を開くと「マスター管理」が出ます。廃棄物処理委託契約書の工事名・契約相手会社・契約区分・排出場所・廃棄物種類・予定数量・単位の選択肢を、追加・修正・削除・並べ替えできます（表：waste_contract_masters。2026年10月16日〜）。新規登録では、契約相手会社・契約区分・単位は選ぶ欄、ほかは選ぶか手で入れる欄です。画面の表示を分けるだけで、データベースの制限ではありません（選択肢の削除だけは、削除用の管理者パスワードが必要）。</li>
             <li>①ごみの「一覧」のいちばん右（備考の右）に「確認」の列があります（2026年11月2日〜。表：waste_records の confirmed）。新しく入力した記録は✔が入っていない状態で、✔を入れるまで、絞り込みに関係なく一覧のいちばん上に入力した順で並び、行がうすい赤になります。✔の入っていない記録がある間は、並びかえのボタンは使えません（「すべて✔が完了するまでソートできません」と出ます）。それまでに入力してあった記録は、すべて確認済みにしました。車番の列は、入っている文字の幅だけにしています。「確認」の右に「済」の列があります（2026年12月11日〜。表：waste_records の invoice_checked）。請求書と照らし合わせたときに✔を入れる欄で、並びや行の色には関係しません。それまでの記録はすべて✔なしから始めました。</li>
             <li>②産業廃棄物の「産業廃棄物処理 一覧」の「備考」の右に「済」の列があります（2026年12月16日〜。表：industrial_waste_records の invoice_checked）。「蛍光灯・水銀灯・電池処理 一覧」「再生材・雑品購入 一覧」の「備考」の右にも、同じ「済」の列があります（同日〜。表：mb_records・material_purchases の invoice_checked）。請求書と照らし合わせたときに✔を入れる欄で、押すとすぐ保存します。並びや行の色には関係しません。それまでの記録はすべて✔なしから始めました。</li>
-            <li>②産業廃棄物の「蛍光灯・水銀灯・電池処理 一覧」「再生材・雑品購入 一覧」は、年・月・集計期間（何日〜何日）で絞り込めます（2026年12月16日〜）。「再生材・雑品購入 一覧」は、業者でも絞り込めます。件数・金額合計と「Excelで書き出し」も、絞り込んだ分だけになります。「検索解除」で全部に戻ります。請求書照合の計算には関係しません。</li>
+            <li>②産業廃棄物の「蛍光灯・水銀灯・電池処理 一覧」「再生材・雑品購入 一覧」は、年・月・集計期間（何日〜何日）で絞り込めます（2026年12月16日〜）。「再生材・雑品購入 一覧」は、業者でも絞り込めます。また、「日付順に並びかえ」（古い日付が上）と「日付逆順に並びかえ」（新しい日付が上。はじめはこちら）のボタンがあり、「Excelで書き出し」もその並びで出ます。件数・金額合計と「Excelで書き出し」も、絞り込んだ分だけになります。「検索解除」で全部に戻ります。請求書照合の計算には関係しません。</li>
             <li>3つの請求書照合の画面（①ごみ・②㈱ITO、㈱ガイアート・②野村興産㈱）のいちばん下に「請求書の一覧」があり、これまでに保存した請求書の金額を、新しい月から順に出します（年・月・請求書金額。見出しは2026年11月2日に「何年何月分」から「年・月」にした。表の中の月は「R8.9月分」の形〔同日〜〕。㈱ITO、㈱ガイアートの画面では業者ごとに分け、業者名を左上に出す〔左半分に㈱ITO奈良、右半分に㈱ガイアート。それぞれ半年ごとの塊を1つの表に縦につなげ〔塊の境目の線は少し濃い〕、期間は業者名の下に列全体の分を1行で出す。スマホでは縦に並べる〕。半年ごと〔4月〜9月分・10月〜翌年3月分〕の塊に分けて横に並べ、新しい4つ〔2年分〕だけを出す。それより古い分は画面に出さないだけで、データベースには残る。見るだけで、直すときは上の照合で入れ直す。2026年11月2日〜）。表：invoices〔車番の無い行だけ〕・material_invoices〔野村興産㈱の行は出さない〕・mb_invoices。</li>
             <li>①ごみの「一覧」・②産業廃棄物の「産業廃棄物処理 一覧」「蛍光灯・水銀灯・電池処理 一覧」「再生材・雑品購入 一覧」の題名の横に、「（2025年4月〜2026年11月のデータがあります）」のように、データベースに残っている記録のいちばん古い月〜いちばん新しい月を出します（日付欄で数える。絞り込みには関係なく全部の記録で数える。「古いデータの整理」で消すと、古い方の月が変わる。2026年11月25日〜）。</li>
             <li>①②の入力画面は、エンターキーで次の欄へ進みます。最後の欄でエンターを押すと、登録（保存）します（委託契約書は「＋ 行を追加」へ進みます）。日本語の変換を決めるときのエンターでは進みません（2026年10月15日〜）。</li>
@@ -5442,11 +5444,26 @@ function populateMatVendorFilter(){
   sel.value = vendors.includes(cur) ? cur : '';
 }
 
+// 一覧の並びかえ（2026年12月16日〜）。'date-desc' = 日付逆順（新しい日付が上。はじめはこちら）, 'date' = 日付順（古い日付が上）
+let MAT_LIST_SORT_MODE = 'date-desc';
+function setMatListSortMode(mode){
+  MAT_LIST_SORT_MODE = mode;
+  document.getElementById('mat-sort-date-btn').classList.toggle('btn-primary', mode==='date');
+  document.getElementById('mat-sort-date-desc-btn').classList.toggle('btn-primary', mode==='date-desc');
+  renderMatList();
+}
+
 function renderMatList(){
   const body = document.getElementById('mat-body');
   if(!body) return;
   const vendor = document.getElementById('mat-vendor-filter').value;
   MAT_LIST_RECORDS = filterByDate('mat', ALL_MAT_RECORDS, 'purchase_date').filter(r => !vendor || r.vendor_name === vendor);
+  const dir = MAT_LIST_SORT_MODE === 'date' ? 1 : -1;
+  MAT_LIST_RECORDS.sort((a,b)=>{
+    const ad = a.purchase_date || '', bd = b.purchase_date || '';
+    if(ad !== bd) return ad > bd ? dir : -dir;
+    return (a.id - b.id) * dir; // 同じ日は登録した順
+  });
   if(MAT_LIST_RECORDS.length===0){
     body.innerHTML = '<tr><td colspan="9">記録がありません</td></tr>';
     document.getElementById('mat-summary').textContent = '';
