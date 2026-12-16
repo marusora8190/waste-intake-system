@@ -311,9 +311,9 @@
   #tab-list td.vehicle-td .dept-inline-input{width:auto;min-width:0;field-sizing:content;}
   #tab-list th.confirm-th, #tab-list td.confirm-td{width:1%;white-space:nowrap;text-align:center;}
   #tab-list td.confirm-td input{width:18px;height:18px;cursor:pointer;accent-color:#2f9e44;}
-  /* ②廃材一覧：済（✔）の列（2026年12月16日〜） */
-  #tab-iwlist th.confirm-th, #tab-iwlist td.confirm-td{width:1%;white-space:nowrap;text-align:center;}
-  #tab-iwlist td.confirm-td input{width:18px;height:18px;cursor:pointer;accent-color:#2f9e44;vertical-align:middle;}
+  /* ②廃材一覧・再生材・雑品購入一覧：済（✔）の列（2026年12月16日〜） */
+  #tab-iwlist th.confirm-th, #tab-iwlist td.confirm-td, #tab-matlist th.confirm-th, #tab-matlist td.confirm-td{width:1%;white-space:nowrap;text-align:center;}
+  #tab-iwlist td.confirm-td input, #tab-matlist td.confirm-td input{width:18px;height:18px;cursor:pointer;accent-color:#2f9e44;vertical-align:middle;}
   .unconfirmed-row td{background:#fde8e4 !important;}
   .list-sort-lock-msg{color:#c0392b;font-size:13px;font-weight:700;}
   .btn.sort-locked{opacity:.45;cursor:not-allowed;}
@@ -1239,11 +1239,11 @@
         <thead>
           <tr>
           <th class="num date-col">購入日</th><th class="num">業者</th><th>品名</th><th class="num">数量</th>
-            <th class="num">単価</th><th class="num">金額</th><th>備考</th><th></th>
+            <th class="num">単価</th><th class="num">金額</th><th>備考</th><th class="num confirm-th">済</th><th></th>
           </tr>
         </thead>
         <tbody id="mat-body">
-          <tr><td colspan="8">読み込み中…</td></tr>
+          <tr><td colspan="9">読み込み中…</td></tr>
         </tbody>
       </table>
     </div>
@@ -1628,7 +1628,7 @@
             <li>②産業廃棄物のサイドバーの「入　力」の中に、「産業廃棄物」「蛍光灯・水銀灯・電池」「再生材・雑品」の3つの入力画面を、「一　覧」の中に同じ3つの一覧（蛍光灯・水銀灯・電池の一覧は、2026年10月30日に入力画面の下から移した。「編集」を押すと入力画面へ移る）をまとめています。蛍光灯・水銀灯・電池の単価（円/㎏。表：mb_price_list）は、サイドバーの「廃材単価表」の中の「蛍光灯・水銀灯・電池」で設定します（2026年10月30日〜。それまでは「蛍光灯・水銀灯・電池処理」の画面の上にありました）。再生資材・雑品の単価表も、「廃材単価表」の中の「再生材・雑品」から開きます（2026年10月30日〜）。「入　力」「一　覧」「廃材単価表」の見出しを押すと、その下の項目が出ます（2026年10月31日〜。2026年11月13日からは、いくつでも同時に開いておけて、閉じるのはその見出しをもう一度押したときだけ。画面を切り替えると、その画面の見出しが自動で開く〔ほかの見出しは閉じない〕）。</li>
             <li>②産業廃棄物のサイドバーの「🔑 管理者メニュー」（パスワードは管理者が別に保管）を開くと「マスター管理」が出ます。廃棄物処理委託契約書の工事名・契約相手会社・契約区分・排出場所・廃棄物種類・予定数量・単位の選択肢を、追加・修正・削除・並べ替えできます（表：waste_contract_masters。2026年10月16日〜）。新規登録では、契約相手会社・契約区分・単位は選ぶ欄、ほかは選ぶか手で入れる欄です。画面の表示を分けるだけで、データベースの制限ではありません（選択肢の削除だけは、削除用の管理者パスワードが必要）。</li>
             <li>①ごみの「一覧」のいちばん右（備考の右）に「確認」の列があります（2026年11月2日〜。表：waste_records の confirmed）。新しく入力した記録は✔が入っていない状態で、✔を入れるまで、絞り込みに関係なく一覧のいちばん上に入力した順で並び、行がうすい赤になります。✔の入っていない記録がある間は、並びかえのボタンは使えません（「すべて✔が完了するまでソートできません」と出ます）。それまでに入力してあった記録は、すべて確認済みにしました。車番の列は、入っている文字の幅だけにしています。「確認」の右に「済」の列があります（2026年12月11日〜。表：waste_records の invoice_checked）。請求書と照らし合わせたときに✔を入れる欄で、並びや行の色には関係しません。それまでの記録はすべて✔なしから始めました。</li>
-            <li>②産業廃棄物の「産業廃棄物処理 一覧」の「備考」の右に「済」の列があります（2026年12月16日〜。表：industrial_waste_records の invoice_checked）。請求書と照らし合わせたときに✔を入れる欄で、押すとすぐ保存します。並びや行の色には関係しません。それまでの記録はすべて✔なしから始めました。</li>
+            <li>②産業廃棄物の「産業廃棄物処理 一覧」の「備考」の右に「済」の列があります（2026年12月16日〜。表：industrial_waste_records の invoice_checked）。「再生材・雑品購入 一覧」の「備考」の右にも、同じ「済」の列があります（同日〜。表：material_purchases の invoice_checked）。請求書と照らし合わせたときに✔を入れる欄で、押すとすぐ保存します。並びや行の色には関係しません。それまでの記録はすべて✔なしから始めました。</li>
             <li>3つの請求書照合の画面（①ごみ・②㈱ITO、㈱ガイアート・②野村興産㈱）のいちばん下に「請求書の一覧」があり、これまでに保存した請求書の金額を、新しい月から順に出します（年・月・請求書金額。見出しは2026年11月2日に「何年何月分」から「年・月」にした。表の中の月は「R8.9月分」の形〔同日〜〕。㈱ITO、㈱ガイアートの画面では業者ごとに分け、業者名を左上に出す〔左半分に㈱ITO奈良、右半分に㈱ガイアート。それぞれ半年ごとの塊を1つの表に縦につなげ〔塊の境目の線は少し濃い〕、期間は業者名の下に列全体の分を1行で出す。スマホでは縦に並べる〕。半年ごと〔4月〜9月分・10月〜翌年3月分〕の塊に分けて横に並べ、新しい4つ〔2年分〕だけを出す。それより古い分は画面に出さないだけで、データベースには残る。見るだけで、直すときは上の照合で入れ直す。2026年11月2日〜）。表：invoices〔車番の無い行だけ〕・material_invoices〔野村興産㈱の行は出さない〕・mb_invoices。</li>
             <li>①ごみの「一覧」・②産業廃棄物の「産業廃棄物処理 一覧」「蛍光灯・水銀灯・電池処理 一覧」「再生材・雑品購入 一覧」の題名の横に、「（2025年4月〜2026年11月のデータがあります）」のように、データベースに残っている記録のいちばん古い月〜いちばん新しい月を出します（日付欄で数える。絞り込みには関係なく全部の記録で数える。「古いデータの整理」で消すと、古い方の月が変わる。2026年11月25日〜）。</li>
             <li>①②の入力画面は、エンターキーで次の欄へ進みます。最後の欄でエンターを押すと、登録（保存）します（委託契約書は「＋ 行を追加」へ進みます）。日本語の変換を決めるときのエンターでは進みません（2026年10月15日〜）。</li>
@@ -5307,7 +5307,7 @@ async function deleteMatRecord(id){
 
 async function loadMatRecords(){
   const body = document.getElementById('mat-body');
-  if(body) body.innerHTML = '<tr><td colspan="8">読み込み中…</td></tr>';
+  if(body) body.innerHTML = '<tr><td colspan="9">読み込み中…</td></tr>';
   try{
     const rows = await sbAll('material_purchases?select=*&order=purchase_date.desc,id.desc&limit=2000');
     ALL_MAT_RECORDS = rows || [];
@@ -5316,8 +5316,31 @@ async function loadMatRecords(){
     populateMatNoteOptions();
     renderMatList();
   }catch(e){
-    if(body) body.innerHTML = `<tr><td colspan="8">読み込みに失敗しました: ${e.message}</td></tr>`;
+    if(body) body.innerHTML = `<tr><td colspan="9">読み込みに失敗しました: ${e.message}</td></tr>`;
     console.error(e);
+  }
+}
+
+// 済（請求書と照らし合わせた印）の✔を付け外ししたら、すぐ保存する（2026年12月16日〜。表：material_purchases の invoice_checked）
+// 並びや行の色には関係しない
+async function updateMatInvoiceCheckedInline(id, el){
+  const value = el.checked;
+  el.disabled = true;
+  try{
+    await sb(`material_purchases?id=eq.${id}`, {
+      method:'PATCH',
+      headers:{ 'Prefer':'return=minimal' },
+      body: JSON.stringify({ invoice_checked: value })
+    });
+    const recAll = ALL_MAT_RECORDS.find(r => r.id === id);
+    if(recAll) recAll.invoice_checked = value;
+    showToast(value ? '済にしました' : '済を外しました');
+  }catch(e){
+    el.checked = !value;
+    showToast('保存に失敗しました: ' + e.message, 6000);
+    console.error(e);
+  }finally{
+    el.disabled = false;
   }
 }
 
@@ -5325,7 +5348,7 @@ function renderMatList(){
   const body = document.getElementById('mat-body');
   if(!body) return;
   if(ALL_MAT_RECORDS.length===0){
-    body.innerHTML = '<tr><td colspan="8">記録がありません</td></tr>';
+    body.innerHTML = '<tr><td colspan="9">記録がありません</td></tr>';
     document.getElementById('mat-summary').textContent = '';
     return;
   }
@@ -5338,6 +5361,7 @@ function renderMatList(){
       <td class="num">${Number(r.unit_price||0).toLocaleString()}</td>
       <td class="num fee-cell">${Number(r.amount||0).toLocaleString()}</td>
       <td>${r.note ?? ''}</td>
+      <td class="confirm-td"><input type="checkbox" ${r.invoice_checked ? 'checked' : ''} onchange="updateMatInvoiceCheckedInline(${r.id}, this)" title="請求書と照らし合わせたら✔を入れます"></td>
       <td class="action-cell">
         <button class="del-btn" onclick="editMatRecord(${r.id})">編集</button>
         <button class="del-btn" onclick="deleteMatRecord(${r.id})">削除</button>
