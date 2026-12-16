@@ -1634,6 +1634,7 @@
             <li>①②の入力画面は、エンターキーで次の欄へ進みます。最後の欄でエンターを押すと、登録（保存）します（委託契約書は「＋ 行を追加」へ進みます）。日本語の変換を決めるときのエンターでは進みません（2026年10月15日〜）。</li>
             <li>入力画面の「登録する」「更新する」は、通信が途切れても二重に登録しないようにしています（2026年11月16日〜）。登録のあと、同じ中身の記録ができていれば成功として扱います。更新は、もう一度押しても大丈夫です。</li>
             <li>②産業廃棄物の入力画面の「再生資材も一緒に購入する」に✔を入れると、廃材の記録と一緒に、再生資材の購入も1件登録します（新規登録のときだけ。2026年11月17日〜）。単価は再生資材・雑品の単価表から自動で入ります。✔と品名・単位・数量は業者ごとに覚えていて、次に同じ業者を選ぶと自動で入ります。</li>
+            <li>②産業廃棄物の入力画面の「品名」は、欄を押すと、その業者の品名の候補が全部出ます（編集のときも。2026年12月16日〜）。押している間、前の品名はうすい字で見え、何も選ばずに別の欄へ移ると元に戻ります。</li>
             <li>①ごみ・廃材・蛍光灯等・再生資材の一覧の「列の幅を自動調整」を押すと、各列が中身の幅になります（廃材一覧の備考は全文が出ます）。もう一度押すと元に戻ります。一覧ごとに、その端末だけに覚えます（2026年11月17日〜）。</li>
             <li>廃棄物処理委託契約書の廃棄物種類は、「コンクリート」を「Co」、「アスファルト」を「As」と書きます。「コンクリート」「アスファルト」と入れても、保存するときに自動で「Co」「As」になります（2026年10月15日〜）。廃材・再生資材の品名と単価表は「コンクリート」「アスファルト」のままです（同日の午前にいったん「Co」「As」に書き換えましたが、夕方に元に戻しました）。</li>
           </ul>
@@ -4034,6 +4035,43 @@ function refreshIWItemSuggestions(){
   const items = IW_PRICE_LIST.filter(r => !hasVendor || r.vendor_name === vendor).map(r=>r.item_name).filter(Boolean);
   dl.innerHTML = [...new Set(items)].map(v=>`<option value="${String(v).replace(/"/g,'&quot;')}"></option>`).join('');
 }
+
+// 「品名」に候補どおりの品名が入っているとき、欄を押すと全部の候補を出す（2026年12月16日〜）。
+// ブラウザの候補は、欄に入っている文字を含むものだけになるため（編集で品名を選び直すとき、候補が1〜2つしか出なかった）、
+// 押したときにいったん欄を空にし、前の品名はうすい字で見せておく。何も選ばずに欄を離れたら、前の品名と単価に戻す
+(function setupIWItemShowAll(){
+  const el = document.getElementById('iw-item');
+  if(!el) return;
+  const priceEl = document.getElementById('iw-price'), hint = document.getElementById('iw-price-hint');
+  const basePlaceholder = el.placeholder;
+  let kept = null;
+  const openAll = () => {
+    if(!el.value) return;
+    const dl = document.getElementById('iw-item-suggestions');
+    if(![...dl.options].some(o => o.value === el.value.trim())) return; // 手で入れた文字は消さない
+    kept = { item: el.value, price: priceEl.value, hint: hint.textContent, color: hint.style.color };
+    el.placeholder = kept.item;
+    el.value = '';
+  };
+  el.addEventListener('mousedown', e => { if(e.button === 0) openAll(); });
+  el.addEventListener('keydown', e => { if(e.key === 'ArrowDown' || e.key === 'ArrowUp') openAll(); });
+  el.addEventListener('blur', () => {
+    if(!kept) return;
+    const k = kept;
+    kept = null;
+    el.placeholder = basePlaceholder;
+    if(el.value.trim()) return; // 選び直した・入れ直した
+    el.value = k.item;
+    priceEl.value = k.price;
+    hint.textContent = k.hint;
+    hint.style.color = k.color;
+    recalcIWPreview();
+  });
+  // 候補を選んだら、もう一度押したときにまた全部の候補を出せるようにする
+  el.addEventListener('change', () => {
+    if(kept && el.value.trim()){ kept = null; el.placeholder = basePlaceholder; }
+  });
+})();
 
 // 単価表から、業者・品名・単位に合う行をさがす（2026年10月29日〜）。
 // 同じ品名で単位ちがいの行があるときは、単位が合う行を使い、無ければ最初の行を使う。
